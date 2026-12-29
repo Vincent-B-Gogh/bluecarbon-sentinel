@@ -1,0 +1,8 @@
+flowchart LR
+    DIS["Spatial Disagreement Strata (30 m)"] --> SP["Deterministic Stratified Sample Plan"]
+    SP --> ST["SAMPLE_TARGET Pins (Proposed, NOT Ground Truth)"]
+    ST -. "Field Survey" .-> OBS["Manual Entry / CSV / GeoJSON Import"]
+    OBS --> REV["Independent Review (Self-Approval Guard)"]
+    REV --> ELIG{"Eligible FIELD_VISIT?"}
+    ELIG -- "Yes" --> EVAL["Local Field Accuracy Evaluation"]
+    ELIG -- "No (Current State)" --> UNAV["LOCAL_FIELD_VALIDATION_UNAVAILABLE"]

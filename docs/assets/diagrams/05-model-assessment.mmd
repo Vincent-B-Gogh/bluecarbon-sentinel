@@ -1,0 +1,7 @@
+flowchart LR
+    CLS["U-Net Mangrove (10 m: 12.10 ha)"] --> MODE["3x3 Mode Resampling (30 m: 14.94 ha)"]
+    GMW["GMW v4.1.12 2025 (30 m: 23.85 ha)"] --> CM["Common Valid Mask (13,754 px / 1,237.86 ha)"]
+    MODE --> CM
+    CM --> MET["IoU: 0.3596 | Dice/F1: 0.5290 | Prec: 0.6867 | Rec: 0.4302"]
+    CM --> DIS["Disagreement Map (TP, FP/U-Net Only, FN/GMW Only, TN)"]
+    DIS --> NOTE["Labelled: Reference-Map Agreement (NOT Local Field Accuracy)"]

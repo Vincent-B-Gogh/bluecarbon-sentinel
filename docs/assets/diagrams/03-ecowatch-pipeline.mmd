@@ -1,0 +1,14 @@
+flowchart TD
+    S2["Sentinel-2 L2A (10 m / 20 m, AWS Earth Search)"] --> PRE["BOA Radiometric Scaling & SCL {4,5,6} Mask"]
+    CW["8-Scene Clear-Water Composite (10 m / 20 m)"] --> FEAT["25-Feature Tensor Assembly (EPSG:32643)"]
+    S1["Sentinel-1 RTC (VV, VH, VH/VV in dB)"] --> FEAT
+    DEM["NASADEM Elevation (30 m -> 10 m)"] --> FEAT
+    TID["Murray Tidal Probability (30 m -> 10 m)"] --> FEAT
+    PRE --> IDX["NDVI / NDMI (20 m) & Spectral Indices"]
+    IDX --> FEAT
+    PRE --> FEAT
+    FEAT --> UNET["Inherited U-Net (resnet34, tile 256, overlap 64, TTA)"]
+    UNET --> CLS["7-Class Habitat GeoTIFF (10 m)"]
+    UNET --> CNF["Relative Softmax Confidence GeoTIFF (10 m)"]
+    CLS --> AGG["3x3 Mode Aggregation (30 m Comparison Grid)"]
+    AGG --> GMWCMP["GMW v4.1.12 Comparison & Disagreement Raster"]

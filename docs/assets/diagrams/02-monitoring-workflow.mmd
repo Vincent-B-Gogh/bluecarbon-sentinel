@@ -1,0 +1,13 @@
+flowchart LR
+    A["Study Area & Versioned Boundary (v1)"] --> B["STAC Discovery (Sentinel-2 L2A)"]
+    B --> C["Preprocessing & SCL {4,5,6} Mask"]
+    C --> D["25-Feature Stack (S2 + S1 + DEM + Tidal)"]
+    D --> E["Habitat Classification (bluecarbon_v2.pt)"]
+    C --> F["NDVI / NDMI & Temporal Change"]
+    E --> G["GMW v4.1.12 Reference Comparison"]
+    G --> H["Model Assessment & Disagreement Map"]
+    H --> I["Deterministic Findings & Investigation Queue"]
+    I --> J["Stratified Sample Plan (SAMPLE_TARGET)"]
+    J -. "Future Field Visits" .-> K["FieldTrace Review (UNREVIEWED -> ACCEPTED)"]
+    H --> L["PDF Report & SHA-256 Manifest"]
+    F --> L

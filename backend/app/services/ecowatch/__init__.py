@@ -1,0 +1,1 @@
+"""EcoWatch geospatial monitoring services."""

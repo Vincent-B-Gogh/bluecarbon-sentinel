@@ -1,0 +1,9 @@
+flowchart LR
+    BND["Boundary GeoJSON (version, SHA-256)"] --> MAN["Canonical manifest.json"]
+    OBS["Source STAC Items (T1, T2 IDs & Dates)"] --> MAN
+    CFG["Processing Config (CRS, Mask Rules, Resampling)"] --> MAN
+    MOD["Model Checkpoint (SHA-256: b486a9f0...)"] --> MAN
+    REF["Reference Layer (GMW v4.1.12, DOI, CC-BY-4.0)"] --> MAN
+    OUT["Outputs (GeoTIFF, PNG, CSV, GeoJSON, report.pdf)"] --> HASH["Per-File SHA-256 Checksums"]
+    HASH --> MAN
+    MAN --> VER["POST /runs/{id}/verify (74/74 VALID)"]

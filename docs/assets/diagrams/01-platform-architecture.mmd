@@ -1,0 +1,49 @@
+flowchart LR
+    subgraph Client["Frontend (apps/web/)"]
+        UI["React 19 + TypeScript + Vite"]
+        MAP["MapLibre GL JS (Satellite / Topo / Streets)"]
+        UI --> MAP
+    end
+
+    subgraph API["Backend API (backend/app/)"]
+        AUTH["Auth & RBAC (Argon2 + HttpOnly Sessions)"]
+        PROJ["Projects & Boundary Versioning"]
+        ECO["EcoWatch Orchestrator"]
+        FIND["Findings & Investigation Service"]
+        FIELD["FieldTrace Lite API"]
+    end
+
+    subgraph Science["Scientific Engine (Inherited, MIT)"]
+        BC["src/bluecarbon/ (features, model, predict, carbon)"]
+        CKPT["models/bluecarbon_v2.pt (U-Net resnet34, 25 ch)"]
+    end
+
+    subgraph Data["External Data Sources"]
+        STAC["AWS Earth Search STAC (Sentinel-2 L2A)"]
+        PC["Planetary Computer (Sentinel-1 RTC, NASADEM)"]
+        GMW["Global Mangrove Watch v4.1.12 (30 m)"]
+        MUR["Murray et al. (2022) Tidal Probability (30 m)"]
+    end
+
+    subgraph Storage["Persistence & Integrity"]
+        DB["SQLAlchemy + Alembic (0001–0006, SQLite)"]
+        ART["Artifact Storage (GeoTIFF, PNG, PDF, manifest.json)"]
+    end
+
+    UI -->|"/api/v1"| AUTH
+    AUTH --> PROJ
+    AUTH --> ECO
+    AUTH --> FIND
+    AUTH --> FIELD
+    PROJ --> DB
+    FIELD --> DB
+    ECO --> STAC
+    ECO --> PC
+    ECO --> GMW
+    ECO --> MUR
+    ECO --> BC
+    BC --> CKPT
+    ECO --> ART
+    ECO --> DB
+    FIND --> ECO
+    ART --> UI

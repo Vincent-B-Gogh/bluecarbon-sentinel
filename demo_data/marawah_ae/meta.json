@@ -1,0 +1,344 @@
+{
+  "title": "Marawah",
+  "description": "Seagrass beds and mangrove, Marawah Marine Biosphere Reserve. Sentinel-2 2021 composite. This area was part of the training data, so the map looks better than it would on a new coastline.",
+  "classes": [
+    {
+      "id": 0,
+      "key": "water",
+      "name": "Open water",
+      "color": "#1f5fbf",
+      "blue_carbon": false
+    },
+    {
+      "id": 1,
+      "key": "mangrove",
+      "name": "Mangrove",
+      "color": "#0b7a3e",
+      "blue_carbon": true
+    },
+    {
+      "id": 2,
+      "key": "saltmarsh",
+      "name": "Salt marsh",
+      "color": "#9bb52a",
+      "blue_carbon": true
+    },
+    {
+      "id": 3,
+      "key": "seagrass",
+      "name": "Seagrass",
+      "color": "#14a3a0",
+      "blue_carbon": true
+    },
+    {
+      "id": 4,
+      "key": "tidal_flat",
+      "name": "Tidal flat / bare",
+      "color": "#c07a2c",
+      "blue_carbon": false
+    },
+    {
+      "id": 5,
+      "key": "other_land",
+      "name": "Other land",
+      "color": "#8b9199",
+      "blue_carbon": false
+    },
+    {
+      "id": 6,
+      "key": "freshwater",
+      "name": "Freshwater wetland",
+      "color": "#a0529b",
+      "blue_carbon": false
+    }
+  ],
+  "model": {
+    "arch": "Unet",
+    "encoder": "resnet34",
+    "kind": "unet",
+    "test": {
+      "overall_accuracy": 0.9159,
+      "kappa": 0.8786,
+      "mIoU": 0.7711,
+      "macro_f1": 0.8582,
+      "iou": {
+        "water": 0.8624,
+        "mangrove": 0.9623,
+        "saltmarsh": 0.8792,
+        "seagrass": 0.4639,
+        "tidal_flat": 0.7425,
+        "other_land": 0.9327,
+        "freshwater": 0.5549
+      },
+      "f1": {
+        "water": 0.9261,
+        "mangrove": 0.9808,
+        "saltmarsh": 0.9357,
+        "seagrass": 0.6338,
+        "tidal_flat": 0.8522,
+        "other_land": 0.9652,
+        "freshwater": 0.7137
+      },
+      "precision": {
+        "water": 0.9267,
+        "mangrove": 0.9788,
+        "saltmarsh": 0.9158,
+        "seagrass": 0.7093,
+        "tidal_flat": 0.8174,
+        "other_land": 0.968,
+        "freshwater": 0.5954
+      },
+      "recall": {
+        "water": 0.9254,
+        "mangrove": 0.9828,
+        "saltmarsh": 0.9565,
+        "seagrass": 0.5728,
+        "tidal_flat": 0.8901,
+        "other_land": 0.9624,
+        "freshwater": 0.8908
+      },
+      "support_px": {
+        "water": 22217159,
+        "mangrove": 3978161,
+        "saltmarsh": 1308344,
+        "seagrass": 3334596,
+        "tidal_flat": 2801983,
+        "other_land": 15203443,
+        "freshwater": 882771
+      }
+    },
+    "name": "BlueCarbon-AI v2",
+    "pilot": false,
+    "evaluation": "non-overlapping 5 km spatial blocks plus five estuaries never used in training (Mission Bay, Plum Island, Moreton Bay, Shoalwater Bay, Tampa Bay)",
+    "training_data": "Sentinel-2 composites and clear-water images of 71 coastal sites on six continents for 2021, plus 2020 and 2022 images of the same sites for training, labelled from ESA WorldCover, the GWL_FCS30 wetland map, Murray et al. tidal flats, the Allen Coral Atlas and Global Mangrove Watch v3 (mangrove only where it agrees with WorldCover), plus official survey maps: US National Wetlands Inventory, Environment Agency saltmarsh (England), NSW estuarine macrophytes, Florida FWC, VIMS Chesapeake SAV, Texas Benthic Atlas, MassDEP eelgrass, the California eelgrass compilation and Seamap Australia (Moreton Bay, Great Barrier Reef, Western Australia, Victoria, Hervey Bay)",
+    "uses_context": true
+  },
+  "kind": "single",
+  "bounds": [
+    [
+      24.145589727868007,
+      53.04591562802357
+    ],
+    [
+      24.404423268254984,
+      53.354635081779925
+    ]
+  ],
+  "report": {
+    "areas_ha": {
+      "water": 76421.56,
+      "mangrove": 119.35999999999997,
+      "saltmarsh": 41.230000000000004,
+      "seagrass": 851.75,
+      "tidal_flat": 4221.59,
+      "other_land": 5319.38,
+      "freshwater": 160.42000000000002
+    },
+    "error_adjusted_areas_ha": {
+      "water": {
+        "mapped_ha": 76421.56,
+        "adjusted_ha": 71802.4,
+        "ci95_ha": 8.47
+      },
+      "mangrove": {
+        "mapped_ha": 119.36,
+        "adjusted_ha": 118.87,
+        "ci95_ha": 0.37,
+        "capped": true
+      },
+      "saltmarsh": {
+        "mapped_ha": 41.23,
+        "adjusted_ha": 39.48,
+        "ci95_ha": 0.19,
+        "capped": true
+      },
+      "seagrass": {
+        "mapped_ha": 851.75,
+        "adjusted_ha": 1054.72,
+        "ci95_ha": 1.51,
+        "capped": true
+      },
+      "tidal_flat": {
+        "mapped_ha": 4221.59,
+        "adjusted_ha": 4312.52,
+        "ci95_ha": 3.8
+      },
+      "other_land": {
+        "mapped_ha": 5319.38,
+        "adjusted_ha": 5299.82,
+        "ci95_ha": 1.02
+      },
+      "freshwater": {
+        "mapped_ha": 160.42,
+        "adjusted_ha": 130.24,
+        "ci95_ha": 0.47
+      }
+    },
+    "carbon_area_basis": "error_adjusted",
+    "carbon": {
+      "classes": {
+        "mangrove": {
+          "area_ha": 118.87,
+          "stock_tC": {
+            "mean": 13264.700830452195,
+            "p05": 10009.761173595782,
+            "p95": 17096.788865307397
+          },
+          "stock_tCO2e": {
+            "mean": 48641.657945268205,
+            "p05": 36705.79422357573,
+            "p95": 62693.92476908222
+          },
+          "sequestration_tCO2e_per_yr": {
+            "mean": 715.711054607966,
+            "p05": 615.087607783908,
+            "p95": 819.6111503080324
+          },
+          "soil": {
+            "soil": [
+              45.17,
+              73.49785714285714,
+              130.17000000000004
+            ],
+            "n_cores": 14,
+            "n_studies": 1,
+            "radius_km": 100,
+            "source": "measured"
+          },
+          "biomass": {
+            "biomass": [
+              18.3,
+              28.2,
+              39.1
+            ],
+            "source": "measured",
+            "agb_mg_ha": 31.9,
+            "agb_pixels": 1731,
+            "climate_zone": "subtropical",
+            "dataset": "Simard et al. 2019 (NASA ORNL DAAC 1665), nominal year 2000"
+          }
+        },
+        "saltmarsh": {
+          "area_ha": 39.48,
+          "stock_tC": {
+            "mean": 2147.7860348540003,
+            "p05": 1568.8906755948178,
+            "p95": 2740.7549562639024
+          },
+          "stock_tCO2e": {
+            "mean": 7875.931389809617,
+            "p05": 5753.122107406197,
+            "p95": 10050.34842461973
+          },
+          "sequestration_tCO2e_per_yr": {
+            "mean": 130.9381743089098,
+            "p05": 111.17657159769689,
+            "p95": 150.72429338814206
+          },
+          "soil": {
+            "soil": [
+              27.7,
+              48.39652173913043,
+              70.34
+            ],
+            "n_cores": 23,
+            "n_studies": 1,
+            "radius_km": 300,
+            "source": "measured"
+          },
+          "biomass": {
+            "biomass": [
+              2.0,
+              5.0,
+              10.0
+            ],
+            "source": "ipcc"
+          }
+        },
+        "seagrass": {
+          "area_ha": 1054.72,
+          "stock_tC": {
+            "mean": 40018.31153619386,
+            "p05": 31466.301342604766,
+            "p95": 49102.91093323816
+          },
+          "stock_tCO2e": {
+            "mean": 146747.1484032229,
+            "p05": 115386.92702333166,
+            "p95": 180060.37439218434
+          },
+          "sequestration_tCO2e_per_yr": {
+            "mean": 1714.6512757792548,
+            "p05": 1071.7175911054778,
+            "p95": 2404.033500375497
+          },
+          "soil": {
+            "soil": [
+              25.11,
+              35.473214285714285,
+              49.690000000000005
+            ],
+            "n_cores": 14,
+            "n_studies": 1,
+            "radius_km": 100,
+            "source": "measured"
+          },
+          "biomass": {
+            "biomass": [
+              0.5,
+              1.0,
+              2.0
+            ],
+            "source": "ipcc"
+          }
+        }
+      },
+      "blue_carbon_area_ha": 1213.07,
+      "total_stock_tCO2e": {
+        "mean": 203264.7377383007,
+        "p05": 169232.40750287025,
+        "p95": 239244.04840706702
+      },
+      "total_sequestration_tCO2e_per_yr": {
+        "mean": 2561.3005046961302,
+        "p05": 1907.643609343389,
+        "p95": 3256.5982520965604
+      },
+      "indicative_annual_value_usd": {
+        "low": 38419.50757044195,
+        "mid": 64032.512617403256,
+        "high": 102452.0201878452
+      },
+      "method": "Soil carbon from measured soil cores near the site (Smithsonian Coastal Carbon Library) for mangrove, saltmarsh, seagrass, IPCC Tier 1 otherwise; mangrove biomass from the NASA canopy-height biomass map (Simard et al. 2019) with IPCC carbon and root factors, other biomass IPCC Tier 1; burial rates IPCC Tier 1; triangular Monte Carlo, n=5000"
+    },
+    "confidence": {
+      "mangrove": {
+        "mean_pct": 80.2,
+        "low_share": 0.192
+      },
+      "saltmarsh": {
+        "mean_pct": 49.9,
+        "low_share": 0.769
+      },
+      "seagrass": {
+        "mean_pct": 67.3,
+        "low_share": 0.296
+      }
+    }
+  },
+  "sea_level": {
+    "wetland_ha": 160.6,
+    "max_elev_m": 2.0,
+    "search_km": 2.0,
+    "ar6_2100_m": [
+      0.28,
+      1.01
+    ],
+    "room_ha": 1198.4,
+    "ratio": 7.463,
+    "rating": "low"
+  },
+  "region": "Abu Dhabi, UAE",
+  "period": "Full year 2021",
+  "held_out": false
+}

@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "properties": {
+    "name": "Ansure Creek Provisional Research AOI",
+    "classification": "provisional_research_aoi",
+    "is_official_legal_boundary": false,
+    "taluka": "Rajapur",
+    "district": "Ratnagiri",
+    "state": "Maharashtra",
+    "country_code": "IN",
+    "reference_point": {
+      "name": "Ansure Village (Geographic.org)",
+      "latitude": 16.5654,
+      "longitude": 73.3691
+    },
+    "notes": "Provisional bounding polygon enclosing Ansure Creek tidal channels and adjacent intertidal banks derived from Sentinel-2 L2A channel/vegetation geometry verification. Not an official Maharashtra Forest Department Reserved Forest legal boundary."
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [73.362, 16.564],
+        [73.406, 16.564],
+        [73.406, 16.588],
+        [73.362, 16.588],
+        [73.362, 16.564]
+      ]
+    ]
+  }
+}

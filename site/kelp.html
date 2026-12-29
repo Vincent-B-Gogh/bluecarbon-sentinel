@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelp canopy | BlueCarbon-AI</title>
+<meta name="description" content="Quarterly kelp canopy for California kelp beds from Sentinel-2, calibrated and scored against Kelpwatch.">
+<meta name="theme-color" content="#0d1f29">
+<link rel="icon" href="blank.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- HEADER -->
+<main>
+  <div class="wrap doc-head kelp-head">
+    <p class="kicker">Kelp canopy (beta)</p>
+    <h1 id="ktitle">California's kelp forests, quarter by quarter</h1>
+    <p class="lede" id="klede">Our Sentinel-2 canopy map for every quarter since 2016, checked against the Kelpwatch record.
+      Drag the timeline, or press play.</p>
+    <div class="kfigures" id="kfig" aria-live="polite"></div>
+  </div>
+
+  <section class="kx" aria-label="Kelp explorer">
+    <div class="kx-grid">
+      <aside class="kx-list" aria-label="Kelp beds"><p class="kx-label">Kelp beds, north to south</p><ul id="kbeds"></ul></aside>
+      <div class="kx-main">
+        <div class="kx-map-wrap">
+          <div id="kmap" class="kx-map" role="img" aria-label="Map of the selected kelp bed"></div>
+          <div class="kx-stamp" id="kstamp" aria-live="polite"></div>
+          <div class="kx-layers" role="group" aria-label="Map layers">
+            <button type="button" data-layer="rgb" aria-pressed="true">Satellite picture</button>
+            <button type="button" data-layer="ours" aria-pressed="true">Canopy: BlueCarbon-AI</button>
+            <button type="button" data-layer="kw" aria-pressed="false">Canopy: Kelpwatch</button>
+            <button type="button" data-layer="hl" aria-pressed="true">Highlight kelp</button>
+          </div>
+          <div class="kx-legend"><span><i class="sw-ours"></i>BlueCarbon-AI (Sentinel-2, 20 m)</span><span><i class="sw-kw"></i>Kelpwatch (Landsat, 30 m)</span></div>
+        </div>
+        <div class="kx-time">
+          <button type="button" class="kx-play" id="kplay" aria-label="Play">&#9654;</button>
+          <button type="button" class="kx-step" id="kprev" aria-label="Previous quarter">&lsaquo;</button>
+          <input type="range" id="kslider" min="0" max="0" value="0" aria-label="Quarter">
+          <button type="button" class="kx-step" id="knext" aria-label="Next quarter">&rsaquo;</button>
+          <select id="kspeed" aria-label="Speed"><option value="700">1x</option><option value="300" selected>2x</option><option value="120">4x</option></select>
+        </div>
+        <div class="kx-chart" id="kchart"></div>
+      </div>
+      <section class="kx-panel" id="kpanel" aria-live="polite"></section>
+    </div>
+  </section>
+
+  <section class="section kelp-story" style="padding:70px 0 0">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">What the record shows</p><h2>Forty years of canopy, bed by bed</h2></div>
+        <p class="lede">Computed from the Kelpwatch Landsat record (1984 on) and our Sentinel-2 maps (2016 on). Every number
+          updates when a new quarter is mapped.</p>
+      </div>
+      <div class="kstory" id="kstory"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding:70px 0 0">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Accuracy</p><h2>Checked against Kelpwatch on kelp beds it was never tuned on</h2></div>
+        <p class="lede">Carmel–Monterey and Laguna–Dana Point were left out of calibration, every quarter from 2016.</p>
+      </div>
+      <div class="score-cards" id="kacc"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:60px">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Method</p><h2>How the kelp numbers are made</h2></div>
+        <p class="lede">Built from published methods, so every step can be checked.</p>
+      </div>
+      <ol class="contents">
+        <li><b>Every clear image</b><span>Each cloud-free Sentinel-2 scene of the quarter, at 20 m. Floating canopy reflects near-infrared light; water absorbs it.</span></li>
+        <li><b>Floating Algae Index</b><span>Bands 4, 8A and 11 (Hu 2009), with the local ocean background removed, so haze and glint don't read as kelp.</span></li>
+        <li><b>Canopy fraction</b><span>Scaled between a detection threshold and a fully covered pixel, within 2 km of shore, leaving out the surf zone where breaking waves look like floating kelp.</span></li>
+        <li><b>Calibrated to Kelpwatch</b><span>Threshold, full-canopy value and surf-zone width fitted to Kelpwatch (UC Santa Barbara), whose Landsat record is calibrated with divers.</span></li>
+        <li><b>Scored where it wasn't fitted</b><span>Two kelp beds are left out of the calibration; their agreement with Kelpwatch is the published accuracy.</span></li>
+        <li><b>Pictures and history</b><span>Each year's picture is the median of that summer's clear scenes: Sentinel-2 from 2016, Landsat 5, 7 and 8 before. The canopy before 2016 is Kelpwatch's own record (SBC LTER, CC BY 4.0), shown in teal and never mixed with ours.</span></li>
+      </ol>
+      <p class="small-note" style="margin-top:18px">Kelpwatch data: Bell, Cavanaugh et al., Santa Barbara Coastal LTER, <a href="https://kelpwatch.org">kelpwatch.org</a>. Kelp carbon credits are not yet recognised by the major registries. This is a monitoring product: canopy extent and trend for restoration projects and their funders.</p>
+    </div>
+  </section>
+</main>
+<!-- FOOTER -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/common.js"></script>
+<script src="js/kelp.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+{
+  "title": "St. Joseph Bay",
+  "description": "Seagrass meadows, St. Joseph Bay aquatic preserve. Sentinel-2 2021 composite. This area was part of the training data, so the map looks better than it would on a new coastline.",
+  "classes": [
+    {
+      "id": 0,
+      "key": "water",
+      "name": "Open water",
+      "color": "#1f5fbf",
+      "blue_carbon": false
+    },
+    {
+      "id": 1,
+      "key": "mangrove",
+      "name": "Mangrove",
+      "color": "#0b7a3e",
+      "blue_carbon": true
+    },
+    {
+      "id": 2,
+      "key": "saltmarsh",
+      "name": "Salt marsh",
+      "color": "#9bb52a",
+      "blue_carbon": true
+    },
+    {
+      "id": 3,
+      "key": "seagrass",
+      "name": "Seagrass",
+      "color": "#14a3a0",
+      "blue_carbon": true
+    },
+    {
+      "id": 4,
+      "key": "tidal_flat",
+      "name": "Tidal flat / bare",
+      "color": "#c07a2c",
+      "blue_carbon": false
+    },
+    {
+      "id": 5,
+      "key": "other_land",
+      "name": "Other land",
+      "color": "#8b9199",
+      "blue_carbon": false
+    },
+    {
+      "id": 6,
+      "key": "freshwater",
+      "name": "Freshwater wetland",
+      "color": "#a0529b",
+      "blue_carbon": false
+    }
+  ],
+  "model": {
+    "arch": "Unet",
+    "encoder": "resnet34",
+    "kind": "unet",
+    "test": {
+      "overall_accuracy": 0.9159,
+      "kappa": 0.8786,
+      "mIoU": 0.7711,
+      "macro_f1": 0.8582,
+      "iou": {
+        "water": 0.8624,
+        "mangrove": 0.9623,
+        "saltmarsh": 0.8792,
+        "seagrass": 0.4639,
+        "tidal_flat": 0.7425,
+        "other_land": 0.9327,
+        "freshwater": 0.5549
+      },
+      "f1": {
+        "water": 0.9261,
+        "mangrove": 0.9808,
+        "saltmarsh": 0.9357,
+        "seagrass": 0.6338,
+        "tidal_flat": 0.8522,
+        "other_land": 0.9652,
+        "freshwater": 0.7137
+      },
+      "precision": {
+        "water": 0.9267,
+        "mangrove": 0.9788,
+        "saltmarsh": 0.9158,
+        "seagrass": 0.7093,
+        "tidal_flat": 0.8174,
+        "other_land": 0.968,
+        "freshwater": 0.5954
+      },
+      "recall": {
+        "water": 0.9254,
+        "mangrove": 0.9828,
+        "saltmarsh": 0.9565,
+        "seagrass": 0.5728,
+        "tidal_flat": 0.8901,
+        "other_land": 0.9624,
+        "freshwater": 0.8908
+      },
+      "support_px": {
+        "water": 22217159,
+        "mangrove": 3978161,
+        "saltmarsh": 1308344,
+        "seagrass": 3334596,
+        "tidal_flat": 2801983,
+        "other_land": 15203443,
+        "freshwater": 882771
+      }
+    },
+    "name": "BlueCarbon-AI v2",
+    "pilot": false,
+    "evaluation": "non-overlapping 5 km spatial blocks plus five estuaries never used in training (Mission Bay, Plum Island, Moreton Bay, Shoalwater Bay, Tampa Bay)",
+    "training_data": "Sentinel-2 composites and clear-water images of 71 coastal sites on six continents for 2021, plus 2020 and 2022 images of the same sites for training, labelled from ESA WorldCover, the GWL_FCS30 wetland map, Murray et al. tidal flats, the Allen Coral Atlas and Global Mangrove Watch v3 (mangrove only where it agrees with WorldCover), plus official survey maps: US National Wetlands Inventory, Environment Agency saltmarsh (England), NSW estuarine macrophytes, Florida FWC, VIMS Chesapeake SAV, Texas Benthic Atlas, MassDEP eelgrass, the California eelgrass compilation and Seamap Australia (Moreton Bay, Great Barrier Reef, Western Australia, Victoria, Hervey Bay)",
+    "uses_context": true
+  },
+  "kind": "single",
+  "bounds": [
+    [
+      29.748341829825964,
+      -85.43238575498357
+    ],
+    [
+      29.901623766862844,
+      -85.29743319083998
+    ]
+  ],
+  "report": {
+    "areas_ha": {
+      "water": 15851.64,
+      "mangrove": 0.0,
+      "saltmarsh": 141.34,
+      "seagrass": 598.97,
+      "tidal_flat": 73.59,
+      "other_land": 4614.200000000001,
+      "freshwater": 253.87
+    },
+    "error_adjusted_areas_ha": {
+      "water": {
+        "mapped_ha": 15851.64,
+        "adjusted_ha": 14986.78,
+        "ci95_ha": 1.78
+      },
+      "mangrove": {
+        "mapped_ha": 0.0,
+        "adjusted_ha": 0.0,
+        "ci95_ha": 0.0,
+        "capped": true
+      },
+      "saltmarsh": {
+        "mapped_ha": 141.34,
+        "adjusted_ha": 135.33,
+        "ci95_ha": 0.12,
+        "capped": true
+      },
+      "seagrass": {
+        "mapped_ha": 598.97,
+        "adjusted_ha": 741.71,
+        "ci95_ha": 0.86,
+        "capped": true
+      },
+      "tidal_flat": {
+        "mapped_ha": 73.59,
+        "adjusted_ha": 250.33,
+        "ci95_ha": 0.7
+      },
+      "other_land": {
+        "mapped_ha": 4614.2,
+        "adjusted_ha": 4563.39,
+        "ci95_ha": 0.48
+      },
+      "freshwater": {
+        "mapped_ha": 253.87,
+        "adjusted_ha": 173.42,
+        "ci95_ha": 0.27
+      }
+    },
+    "carbon_area_basis": "error_adjusted",
+    "carbon": {
+      "classes": {
+        "saltmarsh": {
+          "area_ha": 135.33,
+          "stock_tC": {
+            "mean": 33032.6429278859,
+            "p05": 21025.35336588218,
+            "p95": 45745.13618080346
+          },
+          "stock_tCO2e": {
+            "mean": 121130.70161655759,
+            "p05": 77099.97079268996,
+            "p95": 167747.4143750063
+          },
+          "sequestration_tCO2e_per_yr": {
+            "mean": 448.88385554242376,
+            "p05": 380.91234846235966,
+            "p95": 514.2329292531347
+          },
+          "soil": {
+            "soil": [
+              109.3,
+              229.7466666666667,
+              375.91690493451654
+            ],
+            "n_cores": 27,
+            "n_studies": 4,
+            "radius_km": 300,
+            "source": "measured"
+          },
+          "biomass": {
+            "biomass": [
+              2.0,
+              5.0,
+              10.0
+            ],
+            "source": "ipcc"
+          }
+        },
+        "seagrass": {
+          "area_ha": 741.71,
+          "stock_tC": {
+            "mean": 82632.84650864592,
+            "p05": 69168.26901882343,
+            "p95": 97111.45549639626
+          },
+          "stock_tCO2e": {
+            "mean": 303014.6481472045,
+            "p05": 253640.0424920255,
+            "p95": 356107.70730528503
+          },
+          "sequestration_tCO2e_per_yr": {
+            "mean": 1209.4178758818146,
+            "p05": 759.2018546860187,
+            "p95": 1690.0854671617622
+          },
+          "soil": {
+            "soil": [
+              84.0,
+              108.0,
+              139.0
+            ],
+            "source": "ipcc"
+          },
+          "biomass": {
+            "biomass": [
+              0.5,
+              1.0,
+              2.0
+            ],
+            "source": "ipcc"
+          }
+        }
+      },
+      "blue_carbon_area_ha": 877.0400000000001,
+      "total_stock_tCO2e": {
+        "mean": 424145.3497637621,
+        "p05": 359658.7626066722,
+        "p95": 492976.9892797337
+      },
+      "total_sequestration_tCO2e_per_yr": {
+        "mean": 1658.3017314242386,
+        "p05": 1195.963237712028,
+        "p95": 2138.6074139395764
+      },
+      "indicative_annual_value_usd": {
+        "low": 24874.52597136358,
+        "mid": 41457.54328560596,
+        "high": 66332.06925696954
+      },
+      "method": "Soil carbon from measured soil cores near the site (Smithsonian Coastal Carbon Library) for saltmarsh, IPCC Tier 1 otherwise; biomass IPCC Tier 1; burial rates IPCC Tier 1; triangular Monte Carlo, n=5000"
+    },
+    "confidence": {
+      "saltmarsh": {
+        "mean_pct": 82.7,
+        "low_share": 0.186
+      },
+      "seagrass": {
+        "mean_pct": 89.9,
+        "low_share": 0.068
+      }
+    }
+  },
+  "sea_level": {
+    "wetland_ha": 141.3,
+    "max_elev_m": 2.0,
+    "search_km": 2.0,
+    "ar6_2100_m": [
+      0.28,
+      1.01
+    ],
+    "room_ha": 0.0,
+    "ratio": 0.0,
+    "rating": "high"
+  },
+  "region": "Florida, USA",
+  "period": "Full year 2021",
+  "held_out": false
+}
